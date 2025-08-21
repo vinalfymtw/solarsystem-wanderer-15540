@@ -1,0 +1,217 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Sophisticated Grayscale Palette */
+    --background: 0 0% 98%;
+    --foreground: 0 0% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 15%;
+
+    --primary: 0 0% 25%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 0 0% 92%;
+    --secondary-foreground: 0 0% 25%;
+
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 0 0% 88%;
+    --accent-foreground: 0 0% 25%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 0 0% 25%;
+
+    /* Space Theme Colors */
+    --space-deep: 0 0% 8%;
+    --space-dark: 0 0% 12%;
+    --space-medium: 0 0% 18%;
+    --space-light: 0 0% 85%;
+    --space-glow: 45 100% 65%;
+    --planet-glow: 210 100% 70%;
+
+    /* Gradients */
+    --gradient-space: linear-gradient(135deg, hsl(var(--space-deep)), hsl(var(--space-dark)));
+    --gradient-card: linear-gradient(145deg, hsl(var(--card)), hsl(var(--accent)));
+    --gradient-planet: radial-gradient(circle at 30% 30%, hsl(var(--space-light)), hsl(var(--space-medium)));
+    --gradient-sun: radial-gradient(circle at 30% 30%, hsl(var(--space-glow)), hsl(45 80% 45%));
+
+    /* Shadows */
+    --shadow-elegant: 0 10px 30px -5px hsl(var(--space-dark) / 0.3);
+    --shadow-glow: 0 0 40px hsl(var(--space-glow) / 0.4);
+    --shadow-planet: 0 5px 20px hsl(var(--space-dark) / 0.5);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 0% 8%;
+    --foreground: 0 0% 95%;
+
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 92%;
+
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 0 0% 95%;
+    --primary-foreground: 0 0% 8%;
+
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 0 0% 18%;
+    --accent-foreground: 0 0% 95%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 95%;
+
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 0 0% 95%;
+
+    /* Dark mode space colors */
+    --space-deep: 0 0% 5%;
+    --space-dark: 0 0% 8%;
+    --space-medium: 0 0% 20%;
+    --space-light: 0 0% 80%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  /* Orbit animations for planets */
+  @keyframes orbit-mercury {
+    from { transform: rotate(0deg) translateX(100px) rotate(0deg); }
+    to { transform: rotate(360deg) translateX(100px) rotate(-360deg); }
+  }
+
+  @keyframes orbit-venus {
+    from { transform: rotate(0deg) translateX(130px) rotate(0deg); }
+    to { transform: rotate(360deg) translateX(130px) rotate(-360deg); }
+  }
+
+  @keyframes orbit-earth {
+    from { transform: rotate(0deg) translateX(160px) rotate(0deg); }
+    to { transform: rotate(360deg) translateX(160px) rotate(-360deg); }
+  }
+
+  @keyframes orbit-mars {
+    from { transform: rotate(0deg) translateX(190px) rotate(0deg); }
+    to { transform: rotate(360deg) translateX(190px) rotate(-360deg); }
+  }
+
+  @keyframes orbit-jupiter {
+    from { transform: rotate(0deg) translateX(250px) rotate(0deg); }
+    to { transform: rotate(360deg) translateX(250px) rotate(-360deg); }
+  }
+
+  @keyframes orbit-saturn {
+    from { transform: rotate(0deg) translateX(290px) rotate(0deg); }
+    to { transform: rotate(360deg) translateX(290px) rotate(-360deg); }
+  }
+
+  @keyframes orbit-uranus {
+    from { transform: rotate(0deg) translateX(330px) rotate(0deg); }
+    to { transform: rotate(360deg) translateX(330px) rotate(-360deg); }
+  }
+
+  @keyframes orbit-neptune {
+    from { transform: rotate(0deg) translateX(370px) rotate(0deg); }
+    to { transform: rotate(360deg) translateX(370px) rotate(-360deg); }
+  }
+
+  @keyframes glow-pulse {
+    0%, 100% { box-shadow: 0 0 20px hsl(var(--space-glow) / 0.6); }
+    50% { box-shadow: 0 0 30px hsl(var(--space-glow) / 0.9); }
+  }
+
+  @keyframes planet-pulse {
+    0%, 100% { box-shadow: 0 0 15px hsl(var(--planet-glow) / 0.4); }
+    50% { box-shadow: 0 0 25px hsl(var(--planet-glow) / 0.7); }
+  }
+}
+
+@layer components {
+  .planet {
+    @apply rounded-full relative;
+    background: var(--gradient-planet);
+    box-shadow: var(--shadow-planet);
+    transition: all 0.3s ease;
+  }
+
+  .planet:hover {
+    animation: planet-pulse 2s ease-in-out infinite;
+    transform: scale(1.1);
+  }
+
+  .sun {
+    @apply rounded-full;
+    background: var(--gradient-sun);
+    animation: glow-pulse 3s ease-in-out infinite;
+  }
+
+  .orbit-path {
+    @apply absolute rounded-full border border-border/30;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .card-elegant {
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-elegant);
+    backdrop-filter: blur(10px);
+    border: 1px solid hsl(var(--border));
+  }
+}
